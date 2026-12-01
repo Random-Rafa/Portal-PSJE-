@@ -129,11 +129,11 @@
       '</footer>' +
       '<div class="floating-social" aria-label="Redes sociais da paróquia">' +
       '  <!-- EDITAR: colocar o link real do Instagram -->' +
-      '  <a href="#" class="social-btn" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram — inserir link"><svg class="icon"><use href="#i-instagram"/></svg></a>' +
+      '  <a href="https://www.instagram.com/psje.sam/" class="social-btn" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram — inserir link"><svg class="icon"><use href="#i-instagram"/></svg></a>' +
       '  <!-- EDITAR: colocar o link real do Facebook -->' +
-      '  <a href="#" class="social-btn" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook — inserir link"><svg class="icon"><use href="#i-facebook"/></svg></a>' +
+      '  <a href="https://www.facebook.com/Paroquiasaojoaoevangelistasamambaia/" class="social-btn" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook — inserir link"><svg class="icon"><use href="#i-facebook"/></svg></a>' +
       '  <!-- EDITAR: colocar o link real do WhatsApp/canal -->' +
-      '  <a href="#" class="social-btn" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp — inserir link"><svg class="icon"><use href="#i-wa"/></svg></a>' +
+      '  <a href="https://tr.ee/YuYNy0ahVs" class="social-btn" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp — inserir link"><svg class="icon"><use href="#i-wa"/></svg></a>' +
       '</div>'
     );
   }
