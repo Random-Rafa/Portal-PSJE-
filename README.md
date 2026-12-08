@@ -38,16 +38,17 @@ Paróquias costumam ter uma vida comunitária rica — muitas pastorais, eventos
 ### 1. Estrutura de pastas
 
 ```
-psje-fusao/
+Portal-PSJE--v-3.0/
 ├── index.html            → Início (história, timeline, valores, padroeiro, notícias)
-├── eventos.html            → Agenda pública + painel administrativo (se logado)
-├── contato.html              → Secretaria e pastorais (WhatsApp)
-├── doacoes.html                → Pix, cartão, transferência, itens e FAQ
-├── solicitacao.html              → Formulário de solicitação
-├── portal-8f3k2/
-│    └── entrar.html                → Login administrativo (URL não divulgada)
-├── robots.txt                        → Impede indexação da pasta administrativa
-├── assets/
+├── psje-portal/
+│   ├── eventos.html            → Agenda pública + painel administrativo (se logado)
+│   ├── contato.html              → Secretaria e pastorais (WhatsApp)
+│   ├── doacoes.html                → Pix, cartão, transferência, itens e FAQ
+│   ├── solicitacao.html              → Formulário de solicitação
+│   ├── portal-8f3k2/
+│   │   └── entrar.html                → Login administrativo (URL não divulgada)
+│   ├── robots.txt                        → Impede indexação da pasta administrativa
+│   └── assets/
 │    ├── css/
 │    │    ├── reset.css                 → Reset de estilos, em arquivo próprio
 │    │    └── style.css                  → Tokens de cor/tipografia e componentes
@@ -58,6 +59,8 @@ psje-fusao/
 │         ├── doacoes.js                         → Copiar chave Pix
 │         ├── solicitacao.js                       → Validação e envio do formulário
 │         └── entrar.js                              → Login de demonstração
+├── banco de dados(MER_e_DER).zip
+├── LICENSE
 └── README.md
 ```
 
@@ -65,17 +68,17 @@ O cabeçalho, o menu mobile e o rodapé são repetidos em cada página HTML, de 
 
 ### 2. Como abrir
 
-Não é necessário instalar nada. Abra `index.html` diretamente no navegador. Para publicar de verdade (domínio próprio, HTTPS), basta subir a pasta inteira em qualquer serviço de hospedagem de site estático.
+Não é necessário instalar nada. Abra o `index.html` localizado na pasta raiz do projeto diretamente no navegador. Para publicar de verdade (domínio próprio, HTTPS), basta subir a pasta inteira em qualquer serviço de hospedagem de site estático.
 
 ### 3. Conteúdo de exemplo — trocar antes de publicar
 
 Vários textos foram preenchidos com dados plausíveis, mas fictícios, para o site parecer completo. Procure por comentários `<!-- EDITAR: ... -->` no HTML e troque pelos dados reais:
 
-- Texto de "Nossa história" e a linha do tempo, em `index.html`
-- Números de WhatsApp da secretaria e das pastorais (todos no padrão `...900000000`), em `contato.html`
-- Chave Pix e dados bancários, em `doacoes.html`
+- Texto de "Nossa história" e a linha do tempo, em `index.html` na raiz do projeto
+- Números de WhatsApp da secretaria e das pastorais (todos no padrão `...900000000`), em `psje-portal/contato.html`
+- Chave Pix e dados bancários, em `psje-portal/doacoes.html`
 - Endereço, telefone e e-mail (repetidos no rodapé de todas as páginas)
-- Os 6 eventos de exemplo em `assets/js/eventos.js` (constante `SEED_EVENTS`)
+- Os 6 eventos de exemplo em `psje-portal/assets/js/eventos.js` (constante `SEED_EVENTS`)
 - Links de Instagram, Facebook e WhatsApp nos botões flutuantes (rodapé de cada página)
 
 ### 4. Área administrativa — como funciona e seus limites

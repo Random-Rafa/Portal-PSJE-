@@ -31,11 +31,14 @@
   ];
 
   var currentPage = document.body.getAttribute('data-page') || '';
+  // A página inicial fica na raiz do projeto; as demais continuam em psje-portal/.
+  var sitePrefix = document.body.getAttribute('data-site-root') === 'true' ? 'psje-portal/' : '';
+  function siteUrl(path) { return sitePrefix + path; }
 
   function buildNavLinks() {
     return NAV_ITEMS.map(function (item) {
       var cls = item[1] === currentPage ? ' class="active"' : '';
-      return '<a href="' + item[0] + '"' + cls + '>' + item[2] + '</a>';
+      return '<a href="' + siteUrl(item[0]) + '"' + cls + '>' + item[2] + '</a>';
     }).join('');
   }
 
@@ -75,13 +78,13 @@
       '<header class="site-header">' +
       '  <div class="wrap header-row">' +
       '    <button class="menu-toggle" id="openMobileNav" aria-label="Abrir menu" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>' +
-      '    <a href="index.html" class="logo">' + LOGO_INNER + '</a>' +
+      '    <a href="' + siteUrl('index.html') + '" class="logo">' + LOGO_INNER + '</a>' +
       '    <nav class="main-nav">' + buildNavLinks() + '</nav>' +
       '  </div>' +
       '</header>' +
       '<div class="mobile-nav" id="mobileNav">' +
       '  <div class="mobile-nav-head">' +
-      '    <a href="index.html" class="logo">' + LOGO_INNER + '</a>' +
+      '    <a href="' + siteUrl('index.html') + '" class="logo">' + LOGO_INNER + '</a>' +
       '    <button class="menu-toggle" id="closeMobileNav" aria-label="Fechar menu"><svg class="icon"><use href="#i-close"/></svg></button>' +
       '  </div>' +
       buildNavLinks() +
@@ -95,18 +98,18 @@
       '  <div class="wrap">' +
       '    <div class="footer-grid">' +
       '      <div class="footer-brand">' +
-      '        <a href="index.html" class="logo">' + LOGO_INNER + '</a>' +
+      '        <a href="' + siteUrl('index.html') + '" class="logo">' + LOGO_INNER + '</a>' +
       '        <p>Comunidade católica que celebra a fé, acolhe quem chega e serve ao próximo, sob a proteção de São João Evangelista.</p>' +
       '      </div>' +
       '      <div>' +
       '        <h5>Navegação</h5>' +
       '        <ul>' +
-      '          <li><a href="index.html">Início</a></li>' +
-      '          <li><a href="eventos.html">Eventos</a></li>' +
-      '          <li><a href="contato.html">Contato</a></li>' +
-      '          <li><a href="doacoes.html">Doações</a></li>' +
-      '          <li><a href="solicitacao.html">Solicitação</a></li>' +
-      '          <li><a href="portal-8f3k2/entrar.html">Acesso administrativo</a></li>' +
+      '          <li><a href="' + siteUrl('index.html') + '">Início</a></li>' +
+      '          <li><a href="' + siteUrl('eventos.html') + '">Eventos</a></li>' +
+      '          <li><a href="' + siteUrl('contato.html') + '">Contato</a></li>' +
+      '          <li><a href="' + siteUrl('doacoes.html') + '">Doações</a></li>' +
+      '          <li><a href="' + siteUrl('solicitacao.html') + '">Solicitação</a></li>' +
+      '          <li><a href="' + siteUrl('portal-8f3k2/entrar.html') + '">Acesso administrativo</a></li>' +
       '        </ul>' +
       '      </div>' +
       '      <div>' +

@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var phonePattern = /^[\d\s()+-]{8,}$/;
 
   // URL final de resposta do seu Google Forms
-  var GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeauGeqHAnOIkAwRLLTHCwMO6XseiA-Q7EYbPqFp8wLJbahKA/viewform?usp=header';
+  var GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeauGeqHAnOIkAwRLLTHCwMO6XseiA-Q7EYbPqFp8wLJbahKA/formResponse';
 
   function markField(el, ok) {
     var wrapper = el.closest('.field');
@@ -55,20 +55,20 @@ document.addEventListener('DOMContentLoaded', function () {
     var submitBtn = form.querySelector('button[type="submit"]');
 
     submitBtn.disabled = true;
-    submitBtn.textContent = 'A enviar...';
-
-    // Monta os dados para o Google Forms usando os IDs identificados
-    var formData = new FormData();
+// Monta os dados no formato padrão de formulário HTML
+    var formData = new URLSearchParams();
     formData.append('entry.92951713', nome.value.trim());      // Nome completo
     formData.append('entry.2121745194', contato.value.trim()); // E-mail ou celular
     formData.append('entry.974784037', setorTexto);           // Enviar para (Setor)
     formData.append('entry.432932561', mensagem.value.trim()); // Mensagem
 
-    // Envio assíncrono para o Google Forms sem redirecionar a página
     fetch(GOOGLE_FORM_URL, {
       method: 'POST',
-      mode: 'no-cors', // Evita o bloqueio de política CORS
-      body: formData
+      mode: 'no-cors',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded'
+      },
+      body: formData.toString()
     })
     .then(function () {
       status.classList.remove('show');
